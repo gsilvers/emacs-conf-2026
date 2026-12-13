@@ -105,6 +105,15 @@ Android has an app [[https://github.com/ImranR98/Obtainium][Obtainium]] that tre
 
 Emacs as a software keyboard.
 
+#+BEGIN_SRC emacs-lisp
+  (defun greg-emulate-tab ()
+    "Emulate a physical Tab keypress via `execute-kbd-macro'."
+    (interactive)
+    (execute-kbd-macro (kbd "TAB")))
+
+  ;; Then Add to your menu bar
+#+END_SRC
+
 Make your config OS reactive
 
 #+BEGIN_SRC emacs-lisp
@@ -121,8 +130,9 @@ Put your toolbar at the bottom.
 
 Bind your volume buttons
 
-#+BEGIN_SRC emacs-lisp
-(menu-bar-set-tool-bar-position `bottom)
+#+BEGIN_SRC emacs-lisp  
+    (global-set-key (kbd "<volume-up>") 'scroll-down-command)
+    (global-set-key (kbd "<volume-down>") 'scroll-up-command)
 #+END_SRC
 
 Configure your menu
